@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+/* Design tokens derived from the Figma file. Exposed to Tailwind via @theme,
+   so utilities like `text-brand`, `bg-page`, `from-brand-teal` are generated. */
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: #f6f7f8;
+  --color-ink: #1f2430;
+  --color-muted: #6b7280;
+  --color-error: #ef5b40;
+
+  --color-brand: #16a085; /* accent text: the word "goal", the % label */
+  --color-brand-teal: #15bda4; /* gradient start */
+  --color-brand-green: #43c365; /* gradient end */
+
+  --color-review: #e9f7e0; /* review card background */
+  --color-star: #f5b50a; /* review stars */
+}
+
+@layer base {
+  body {
+    margin: 0;
+    @apply bg-page font-sans text-ink antialiased;
+  }
+}
+
+/* Smooth enter animation when moving between steps. */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step-in {
+  animation: step-in 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-step-in {
+    animation: none;
+  }
+}
