@@ -1,4 +1,5 @@
-# React Onboarding — Test Task
+Done by: Lev Saltsyn
+# React Onboarding — Test Task 
 
 A 3-screen onboarding flow built with React + TypeScript (Vite) and styled with
 Tailwind CSS. State is shared between steps, persisted to `localStorage`, and
